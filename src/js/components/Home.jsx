@@ -2,65 +2,91 @@ import { useEffect, useState } from "react"; //guia
 import { createUser, getTasks, updateTasks, deleteUser } from "./APIservices";
 
 const Home = () => {
-	const URL = "https://playground.4geeks.com/todo/"
-	// const USERNAME = "xXcarlos117Xx2"
 
-	const [taskList, setTasklist] = useState([])
-	const [inputValue, setInputValue] = useState("")
+	const [tasks, setTasks] = useState([]); //relacionado con mis variables que cree en APiserv.
+	const [inputValue, setInputValue] = useState("");
 
-	async function getTask() {
-		const response = await fetch(URL + "users/" + USERNAME);
-		if (!response.ok) {
-			createUser()
-		} else {
-			const data = await response.json()
-			setTasklist(data.todos)
-		}
-	}
 
-	async function createUser() {
-		fetch(URL + "users/" + USERNAME , {
-			method: "POST"
-		});
-		getTask()
-		
-	}
-
-	async function sendTask(e) {
-		e.preventDefault()
-		fetch(URL + "todos/" + USERNAME, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json"
-			},
-			body: JSON.stringify({"label": inputValue})
-		})
-		setInputValue("")
-		getTask()
-	}
-
-	async function deleteTask(id) {
-		fetch(URL + "todos/" + id, {
-			method: "DELETE",
-		})
-		getTask()
-	}
+//crear al usuario y cargar tareas...
 
 	useEffect(() => {
-		getTask()
-	}, [])
+		createUser();
+		loadTasks();
+	}, []);
 
+	const loadTasks = async () => {
+		const data = await getTasks();
+		if (data){
+			setTasks(data);
+		}
+	};
+
+//agregar una nueva tarea...
+
+	const handleSubmit = async(e) =>{
+		e.preventDefault();
+		if(inputValue ==="") return;
+		
+		
+		const newTask = { label: inputValue, done: false};
+		const updatedTasks= [...tasks, newTask];
+	
+		await updateTasks(updatedTasks);
+		setTasks (updatedTasks);
+		setInputValue("");
+	};
+
+//Eliminar tareas
+	
+	const handleDelete = async (index) {
+		//con esta funcion dejamos las tareas cuya posición sea diferente al indice que
+		//se quiere borrar
+		//const filteredTasks = tasks.filter((tarea, posicion) => posicion !== index);
+		const filteredTasks = tasks.filter((_, i) => i !== index);
+		await updateTasks(filteredTasks); //vuelvo a llamar a la función que cree y le paso lo filtrado... para actualizarlas
+		setTasks(filteredTasks);
+	}
+
+//Eliminar todas las tareas
+
+	const handleDeleteAll = async () => {
+		await deleteUser();
+		await createUser();
+		setTasks([]);
+	};
+
+//parte de conexión y visual 	
 	return (
         // poner el glass
-		<div className="container glass p-5"> 
-			<form onSubmit={(e) => sendTask(e)}>
-				<input className="glass p-2" type="text" value={inputValue} onChange={(e) => setInputValue(e.target.value)}/>
+		<div className="container glass p-5">
+			<h1 className="text-center"> To do list 🐱</h1>
+			<form onSubmit={handleSubmit} className="d-flex my-3">
+				<input 
+				className="glass p-2" 
+				type="text" 
+				value={inputValue} 
+				onChange={(e) => setInputValue(e.target.value)}
+				placeholder="Escribe una tarea"
+				/>
+			<button className="btn btn-success" type="submit"> Agregar </button>	
 			</form>
-			<ul>
-				{taskList && taskList.map((tarea) => (
-					<li>{tarea.label} - {tarea.id}<span className="btn" onClick={() => deleteTask(tarea.id)}>🗑️</span></li>
+
+			<ul className="list-group">
+				{taskList.map((task, index) => (
+					<li 
+					key={index}
+					className="list-group-item d-flex justify content-between">
+					{tarea.label}
+					<button className="btn btn-sm btn-danger"onClick={() => handleDelete(index)}>
+						❌
+						</button>
+					</li>
 				))}
 			</ul>
+
+				<button className="btn btn-outline-danger mt-3 w-100" onClick={handleDeleteAll}>
+				Eliminar todas las tareas
+				</button>
 		</div>
 	);
 };
