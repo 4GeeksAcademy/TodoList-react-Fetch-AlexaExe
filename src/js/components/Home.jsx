@@ -16,9 +16,11 @@ const Home = () => {
 
 	const loadTasks = async () => {
 		const data = await getTasks();
-		if (data){
-			setTasks(data);
+		if (data && data.todos){
+			setTasks(data.todos);
 		}
+		console.log(data);
+		
 	};
 
 //agregar una nueva tarea...
@@ -38,7 +40,7 @@ const Home = () => {
 
 //Eliminar tareas
 	
-	const handleDelete = async (index) {
+	const handleDelete = async (index) => {
 		//con esta funcion dejamos las tareas cuya posición sea diferente al indice que
 		//se quiere borrar
 		//const filteredTasks = tasks.filter((tarea, posicion) => posicion !== index);
@@ -72,12 +74,12 @@ const Home = () => {
 			</form>
 
 			<ul className="list-group">
-				{taskList.map((task, index) => (
+				{tasks.map((task, index) => (
 					<li 
 					key={index}
-					className="list-group-item d-flex justify content-between">
-					{tarea.label}
-					<button className="btn btn-sm btn-danger"onClick={() => handleDelete(index)}>
+					className="list-group-item d-flex justify-content-between">
+					{task.label}
+					<button className="tn btn-outline-danger"onClick={() => handleDelete(index)}>
 						❌
 						</button>
 					</li>
