@@ -1,11 +1,168 @@
-/* 
+/* ============================================
+   TO DO LIST - Alexandra 🐱
+   Diseño glassmorphism 
+   ============================================ */
 
-    You can write your own styles here...
-    
-    
-    ...Or you can use the import command to include 
-    other sylesheets into your bunde as well, e.j:
-    
-    import 'relative/path/to/stylesheet.scss';
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap');
 
-*/
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-family: 'Outfit', sans-serif;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+	background-attachment: fixed;
+	padding: 20px;
+}
+
+/* ============================================
+   GLASS EFFECT
+   ============================================ */
+.glass {
+	background: rgba(255, 255, 255, 0.15) !important;
+	backdrop-filter: blur(20px);
+	-webkit-backdrop-filter: blur(20px);
+	border: 1px solid rgba(255, 255, 255, 0.3) !important;
+	border-radius: 20px !important;
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   CONTAINER PRINCIPAL
+   ============================================ */
+.container.glass {
+	max-width: 450px;
+	color: #fff;
+}
+
+/* ============================================
+   TÍTULO
+   ============================================ */
+h1.text-center {
+	font-size: 2rem;
+	font-weight: 600;
+	color: #fff;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+	margin-bottom: 10px;
+}
+
+/* ============================================
+   INPUT
+   ============================================ */
+input.glass {
+	flex: 1;
+	font-size: 1rem;
+	font-family: 'Outfit', sans-serif;
+	color: #fff;
+	outline: none;
+	transition: all 0.3s ease;
+}
+
+input.glass::placeholder {
+	color: rgba(255, 255, 255, 0.6);
+}
+
+input.glass:focus {
+	background: rgba(255, 255, 255, 0.25) !important;
+	box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================
+   BOTÓN AGREGAR
+   ============================================ */
+.btn-success {
+	margin-left: 10px;
+	border-radius: 12px !important;
+	font-family: 'Outfit', sans-serif;
+	font-weight: 500;
+	transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+	transform: scale(1.05);
+}
+
+/* ============================================
+   LISTA DE TAREAS
+   ============================================ */
+.list-group {
+	border-radius: 16px;
+	overflow: hidden;
+}
+
+.list-group-item {
+	background: rgba(255, 255, 255, 0.1) !important;
+	border: none !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+	color: #fff;
+	font-family: 'Outfit', sans-serif;
+	padding: 14px 16px;
+	transition: all 0.3s ease;
+}
+
+.list-group-item:hover {
+	background: rgba(255, 255, 255, 0.2) !important;
+	transform: translateX(5px);
+}
+
+.list-group-item:last-child {
+	border-bottom: none !important;
+}
+
+/* ============================================
+   BOTÓN ELIMINAR TAREA
+   ============================================ */
+.btn-outline-danger {
+	border: none;
+	background: rgba(255, 100, 100, 0.2);
+	color: #fff;
+	border-radius: 8px;
+	padding: 4px 10px;
+	transition: all 0.3s ease;
+	font-size: 0.85rem;
+}
+
+.btn-outline-danger:hover {
+	background: rgba(255, 80, 80, 0.5);
+	color: #fff;
+	transform: scale(1.1);
+}
+
+/* ============================================
+   BOTÓN ELIMINAR TODAS
+   ============================================ */
+button.btn-outline-danger.mt-3.w-100 {
+	border: 2px solid rgba(255, 255, 255, 0.3);
+	background: transparent;
+	color: rgba(255, 255, 255, 0.8);
+	border-radius: 12px;
+	font-family: 'Outfit', sans-serif;
+	font-weight: 500;
+	padding: 12px;
+}
+
+button.btn-outline-danger.mt-3.w-100:hover {
+	background: rgba(255, 100, 100, 0.3);
+	border-color: rgba(255, 100, 100, 0.5);
+	color: #fff;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+	.container.glass {
+		padding: 24px !important;
+	}
+	
+	h1.text-center {
+		font-size: 1.6rem;
+	}
+}
